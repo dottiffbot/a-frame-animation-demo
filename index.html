@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+   <script src="https://unpkg.com/aframe-event-set-component@5.x.x/dist/aframe-event-set-component.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v6.1.1/dist/aframe-extras.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component/dist/aframe-environment-component.min.js"></script>
+    
+    <script>
+  AFRAME.registerComponent('click-play-animation', {
+    init: function () {
+      this.el.addEventListener('click', () => {
+        this.el.setAttribute('animation-mixer', {
+          clip: '*',  // or '*' for all clips
+          loop: 'once',
+          clampWhenFinished: true
+        });
+      });
+    }
+  });
+</script>
+    <title>Document</title>
+</head>
+<body>
+    <a-scene color-space="sRGB" 
+     renderer="colorManagement: true, physicallyCorrectLights; toneMapping: ACESFilmic" environment="preset: dream">
+        <a-assets>
+            <a-asset-item>
+                <a-gltf-model src="./boxwcoin.glb" id="treasureChest"></a-gltf-model>
+            </a-asset-item>
+        </a-assets>
+        
+       <a-box color="red" position="-2.3 2 -5" event-set__enter="_event: mouseenter; color: #8FF7FF"
+           event-set__leave="_event: mouseleave; color: #4CC3D9" animation="property: rotation; to: 0 360 0; loop: true; dur: 1000; startEvents: click; pauseEvents: mouseleave">
+
+       </a-box>
+
+    
+        </a-box>
+        <a-gltf-model src="#treasureChest" position="0 1.5 -5" rotation="0 180 180" click-play-animation >
+            <a-event name=""></a-event>
+        </a-gltf-model>
+        <!-- <a-plane rotation="-90 0 0" height="100" width="100" color="green"></a-plane> -->
+        <a-sky color="blue"></a-sky>
+        <a-camera position="0 3 2">
+            <a-cursor color="red"   event-set__mousedown="_event: mousedown; color: green"
+  event-set__mouseup="_event: mouseup; color: red">
+            </a-cursor>
+        </a-camera>
+        <a-light type="point" color="#fff" distance="10" intensity="2" position="-0.033 3 -3.486"></a-light>
+
+
+
+    </a-scene>
+</body>
+</html>
